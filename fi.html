@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>IoT Automated Prison System — Brochure</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --primary: #ff7e5f;
+      --secondary: #feb47b;
+      --highlight: #00c6ff;
+      --text-light: #f2f2f2;
+      --muted: #bcbcbc;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background: var(--bg);
+      color: var(--text-light);
+      overflow-x: hidden;
+    }
+
+    /* Parallax background */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, var(--bg) 0%, #1c1c27 100%);
+      background-attachment: fixed;
+      z-index: -2;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: radial-gradient(circle at center, rgba(0,198,255,0.08), transparent 70%);
+      z-index: -1;
+      animation: move 25s linear infinite;
+    }
+    @keyframes move {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-40px); }
+      100% { transform: translateY(0); }
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+
+    .brochure {
+      background: linear-gradient(145deg, #12121a, #1c1c27);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+      perspective: 1200px;
+      position: relative;
+    }
+
+    header { text-align: center; margin-bottom: 40px; }
+    header h1 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 46px;
+      background: linear-gradient(90deg, var(--primary), var(--highlight));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 0;
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+    .subtitle { font-size: 18px; color: var(--secondary); margin-top: 10px; }
+
+    /* Scroll animation base */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .items-box {
+      display: flex; justify-content: center; flex-wrap: wrap;
+      gap: 20px; margin-bottom: 32px;
+    }
+    .item-card {
+      background: rgba(255,255,255,0.06);
+      border-radius: var(--radius);
+      padding: 16px;
+      width: 220px;
+      text-align: center;
+      backdrop-filter: blur(6px);
+      transform-style: preserve-3d;
+      transition: transform 0.4s ease, box-shadow 0.4s;
+    }
+    .item-card:hover {
+      transform: rotateY(12deg) translateY(-8px);
+      box-shadow: 0 16px 30px rgba(0,198,255,0.4);
+    }
+    .item-card h3 { font-family: 'Rajdhani', sans-serif; font-size: 18px; color: var(--highlight); margin: 0 0 8px; }
+    .item-card p { font-size: 14px; color: var(--muted); }
+
+    section h2 {
+      font-size: 24px;
+      margin: 20px 0 10px;
+      color: var(--primary);
+      border-left: 4px solid var(--highlight);
+      padding-left: 8px;
+      transform: skewX(-6deg);
+    }
+
+    .req-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .req {
+      background: rgba(255,255,255,0.05);
+      border-radius: var(--radius);
+      padding: 16px;
+      transform: rotateX(6deg);
+      transition: transform 0.3s ease;
+    }
+    .req:hover { transform: rotateX(0deg) scale(1.05); }
+    .req h4 { margin: 0 0 6px; color: var(--secondary); }
+    .req p { margin: 0; font-size: 14px; color: var(--muted); }
+
+    .map { margin: 28px 0; background: rgba(255,255,255,0.03); border-radius: var(--radius); padding: 20px; text-align: center; }
+    .map svg { max-width: 100%; height: auto; animation: pulse 6s infinite ease-in-out; }
+    @keyframes pulse {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .overview p { line-height: 1.6; color: var(--muted); }
+
+    .team { margin-top: 32px; background: rgba(255,255,255,0.05); padding: 20px; border-radius: var(--radius); }
+    .team h3 { color: var(--highlight); margin-bottom: 12px; }
+    .team ul { list-style: none; padding: 0; margin: 0; }
+    .team li { margin: 8px 0; transition: transform 0.3s; }
+    .team li:hover { transform: translateX(8px) scale(1.05); color: var(--secondary); }
+
+    footer { text-align: center; margin-top: 40px; font-size: 13px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="brochure">
+      <header class="reveal">
+        <h1>IoT Automated Prison System</h1>
+        <div class="subtitle">Innovative • Secure • Connected</div>
+      </header>
+
+      <div class="items-box reveal">
+        <div class="item-card"><h3>ESP32</h3><p>Main microcontroller with WiFi and GPIO capabilities.</p></div>
+        <div class="item-card"><h3>Servo Motor</h3><p>Controls the locking/unlocking mechanism.</p></div>
+        <div class="item-card"><h3>PIR Sensor</h3><p>Detects motion and triggers alerts.</p></div>
+        <div class="item-card"><h3>Jumper Wires</h3><p>For reliable prototyping connections.</p></div>
+        <div class="item-card"><h3>Breadboard</h3><p>Enables modular circuit design.</p></div>
+        <div class="item-card"><h3>Arduino IDE</h3><p>Programming and uploading code to ESP32.</p></div>
+        <div class="item-card"><h3>WiFi & WebServer Libs</h3><p>For wireless connectivity and UI hosting.</p></div>
+      </div>
+
+      <section class="reveal">
+        <h2>Detailed Requirements</h2>
+        <div class="req-grid">
+          <div class="req"><h4>ESP32</h4><p>WiFi-enabled MCU with multiple I/O ports.</p></div>
+          <div class="req"><h4>Servo Motor</h4><p>Standard SG90/MG90S with PWM control.</p></div>
+          <div class="req"><h4>PIR Sensor</h4><p>Motion sensing to detect presence inside cells.</p></div>
+          <div class="req"><h4>Breadboard</h4><p>For quick assembly and modular setup.</p></div>
+          <div class="req"><h4>Arduino IDE</h4><p>Used to code and upload firmware to ESP32.</p></div>
+          <div class="req"><h4>Libraries</h4><p>WiFi, WebServer, and Servo libraries required.</p></div>
+        </div>
+      </section>
+
+      <div class="map reveal">
+        <h2>3D Connection Map</h2>
+        <svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#ff7e5f;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#00c6ff;stop-opacity:1" />
+            </linearGradient>
+          </defs>
+          <circle cx="100" cy="100" r="50" fill="url(#grad)" />
+          <text x="100" y="105" fill="#fff" text-anchor="middle" font-size="14">ESP32</text>
+          <circle cx="300" cy="60" r="40" fill="#feb47b" />
+          <text x="300" y="65" fill="#000" text-anchor="middle" font-size="12">Servo</text>
+          <circle cx="300" cy="140" r="40" fill="#00c6ff" />
+          <text x="300" y="145" fill="#000" text-anchor="middle" font-size="12">PIR</text>
+          <line x1="150" y1="100" x2="260" y2="60" stroke="#fff" stroke-width="2" />
+          <line x1="150" y1="100" x2="260" y2="140" stroke="#fff" stroke-width="2" />
+        </svg>
+      </div>
+
+      <section class="overview reveal">
+        <h2>Project Overview</h2>
+        <p>The IoT Automated Prison System leverages ESP32, servo motors, and PIR sensors to enhance prison security. Guards can remotely control locks and monitor movement using a web-based interface hosted on the ESP32. The system combines hardware reliability with wireless accessibility for modern prison management.</p>
+      </section>
+
+      <div class="team reveal">
+        <h3>Team Members</h3>
+        <ul>
+          <li>Munavvar Hamid — 23IOTA18</li>
+          <li>ARJUN JK — 24IOTA13</li>
+          <li>SHAURYA CARIAPPA KP — 24IOTA57</li>
+          <li>HARSHINI — 25IOTA23</li>
+          <li>JENNISHIA JENNIFER — 25IOTA24</li>
+        </ul>
+      </div>
+
+      <footer class="reveal">
+        © IoT Automated Prison System — Futuristic Parallax Brochure
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const revealOnScroll = () => {
+      for (let el of reveals) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 60) {
+          el.classList.add('visible');
+        }
+      }
+    };
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+  </script>
+</body>
+</html>
